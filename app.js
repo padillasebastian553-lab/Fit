@@ -254,4 +254,106 @@ function initTrack() {
     $("progT").textContent = `Progreso de la semana: ${n} de ${t} ejercicios (${r(t ? n / t * 100 : 0)}%)`;
     $("progB").style.width = (t ? n / t * 100 : 0) + "%";
   };
-  cks.forEach(c 
+  cks.forEach(c => { c.checked = hechos.includes(c.dataset.k); c.onchange = () => { ls.set("hechos", JSON.stringify(cks.filter(x => x.checked).map(x => x.dataset.k))); pinta(); }; });
+  $("rst").onclick = () => { cks.forEach(c => c.checked = false); ls.set("hechos", "[]"); pinta(); };
+  pinta();
+}
+function initHoy() {
+  let h = null; try { h = JSON.parse(ls.get("hoy") || "null"); } catch (e) {}
+  if (!h || h.f !== hoyKey()) h = { f: hoyKey(), c: {} };
+  const paint = box => {
+    const g = box.dataset.g, meta = +box.dataset.meta, v = h.c[g] || 0;
+    box.querySelector(".cv").textContent = v;
+    const bar = box.nextElementSibling.firstElementChild;
+    bar.style.width = Math.min(v / meta * 100, 100) + "%";
+    bar.style.background = v > meta ? "#B4531B" : "#0F766E";
+  };
+  document.querySelectorAll(".cnt").forEach(box => {
+    paint(box);
+    box.querySelectorAll(".m").forEach(b => b.onclick = () => {
+      const g = box.dataset.g; h.c[g] = Math.max((h.c[g] || 0) + +b.dataset.d, 0);
+      ls.set("hoy", JSON.stringify(h)); paint(box);
+    });
+  });
+}
+
+/* ---------- Composición corporal (método Marina de EE. UU.) ---------- */
+let bfCalc = null;
+$("cb").onclick = () => {
+  const h = +$("alt").value, w = +$("peso").value, cu = +$("cuello").value, ci = +$("cintura").value, ca = +$("cadera").value, H = $("sexo").value === "h", o = $("cout");
+  if (!cu || !ci || (!H && !ca) || ci <= cu && H) { o.innerHTML = `<p class="low">Completa cuello y cintura${H ? "" : " y cadera"} en centímetros (la cintura debe ser mayor que el cuello).</p>`; return; }
+  const L = Math.log10;
+  const bf = H ? 495 / (1.0324 - 0.19077 * L(ci - cu) + 0.15456 * L(h)) - 450
+             : 495 / (1.29579 - 0.35004 * L(ci + ca - cu) + 0.221 * L(h)) - 450;
+  if (!(bf > 2 && bf < 65)) { o.innerHTML = '<p class="low">Las medidas dan un resultado fuera de rango. Revísalas.</p>'; return; }
+  bfCalc = bf;
+  const mg = w * bf / 100, imc = w / Math.pow(h / 100, 2), ice = ci / h;
+  const cImc = imc < 18.5 ? "Bajo peso" : imc < 25 ? "Peso normal" : imc < 30 ? "Sobrepeso" : "Obesidad";
+  const cIce = ice < 0.5 ? "Riesgo bajo" : ice < 0.6 ? "Riesgo aumentado" : "Riesgo alto";
+  const pi = [18.5, 24.9].map(x => r(x * Math.pow(h / 100, 2), 1));
+  const icc = ca ? `<div class="stat"><b>${r(ci / ca, 2)}</b><span>Índice cintura-cadera (${ci / ca > (H ? 0.90 : 0.85) ? "elevado" : "normal"})</span></div>` : "";
+  o.innerHTML = `<div class="stats">
+    <div class="stat"><b>${r(bf, 1)}%</b><span>Grasa corporal estimada</span></div>
+    <div class="stat"><b>${r(mg, 1)} kg</b><span>Masa grasa</span></div>
+    <div class="stat"><b>${r(w - mg, 1)} kg</b><span>Masa libre de grasa</span></div>
+    <div class="stat"><b>${r(imc, 1)}</b><span>IMC: ${cImc}</span></div>
+    <div class="stat"><b>${r(ice, 2)}</b><span>Índice cintura-estatura: ${cIce}</span></div>${icc}
+    <div class="stat"><b>${pi[0]}-${pi[1]} kg</b><span>Rango de peso con IMC normal</span></div></div>
+    <p class="note">Estimación con margen de error de 3 a 4 puntos. Una bioimpedancia o una antropometría ISAK con un nutriólogo es más precisa.</p>
+    <button type="button" id="cuse">Usar este % de grasa en mi plan</button> <span id="cmsg" class="ok"></span>`;
+  $("cuse").onclick = () => { $("grasa").value = r(bfCalc, 1); $("cmsg").textContent = "Listo. Ahora presiona Calcular mi plan."; };
+};
+
+/* ---------- Técnica y equipo casero por ejercicio ---------- */
+const TIPS = {
+  sent: "Pies al ancho de hombros, baja con la espalda recta hasta que los muslos queden paralelos al piso.",
+  prensa: "Empuja con todo el pie sin despegar la espalda baja del respaldo.",
+  zanc: "Da un paso largo, baja la rodilla trasera cerca del piso y empuja con el talón. En casa sostén botellas o una mochila.",
+  ext: "Sube lento, aprieta el cuádriceps 1 segundo arriba y baja en 3 segundos.",
+  pmr: "Rodillas casi estiradas, cadera hacia atrás y espalda recta. Debes sentir el estiramiento atrás del muslo.",
+  cf: "Flexiona la rodilla sin levantar la cadera y baja lento.",
+  talon: "Sube en puntas, pausa 1 segundo y baja hasta estirar bien. En casa usa el borde de un escalón.",
+  banca: "Omóplatos juntos, baja la barra a la mitad del pecho y empuja sin despegar la espalda del banco.",
+  inc: "Banco a 30 grados. Baja las mancuernas hasta sentir estiramiento en el pecho.",
+  remo: "Torso inclinado y espalda recta. Jala la barra hacia el ombligo.",
+  jalon: "Jala hacia el pecho llevando los codos hacia abajo, sin balancear el cuerpo.",
+  remoM: "Apoya una mano en un banco y jala la mancuerna hacia la cadera.",
+  mil: "Abdomen apretado. Empuja sobre la cabeza sin arquear la espalda baja.",
+  lat: "Sube los brazos hasta la altura de los hombros con los codos ligeramente flexionados.",
+  face: "Jala hacia la cara abriendo los codos y aprieta la espalda alta. En casa usa una banda o una toalla amarrada a una puerta cerrada con seguro.",
+  curl: "Codos pegados al cuerpo. Sube sin balancearte y baja en 3 segundos.",
+  mart: "Palmas mirándose entre sí. Sube sin mover los codos.",
+  tri: "Codos fijos. Extiende por completo y vuelve despacio.",
+  fond: "Baja con el torso recto hasta que los codos formen 90 grados y empuja.",
+  flex: "Manos bajo los hombros y cuerpo en línea recta. Si es muy difícil, apoya las manos en una mesa o las rodillas en el piso.",
+  flexI: "Pies sobre una silla o sillón firme. Baja el pecho hasta casi tocar el piso con el cuerpo recto.",
+  pica: "Cadera arriba, en forma de V invertida. Baja la cabeza entre los brazos. Puedes apoyar los pies en una silla.",
+  remoT: "Con una mochila con libros, inclínate con la espalda recta y jálala hacia el ombligo. También sirve una toalla amarrada a una puerta cerrada.",
+  remoI: "Acuéstate bajo una mesa firme, agarra el borde y jala el pecho hacia arriba. Revisa que la mesa no se mueva.",
+  remoU: "Apoya una mano en una silla y jala una mochila o un garrafón de 5 L hacia la cadera.",
+  bulga: "Pie trasero sobre una silla o sillón. Baja con el torso recto y agrega una mochila con libros al pecho.",
+  puente: "Acostado, un pie en el piso y el otro estirado. Sube la cadera apretando el glúteo. Una mochila sobre la cadera sube la carga.",
+  sIso: "Baja en 3 segundos, pausa 2 segundos abajo y sube. Sostén una mochila o un garrafón contra el pecho.",
+  curlB: "Usa una mochila por las asas o botellas de 2 L con agua. Codos pegados al cuerpo.",
+  martB: "Una botella o garrafón de 5 L en cada mano, palmas mirándose, sin mover los codos.",
+  fondS: "Manos en el borde de una silla firme contra la pared. Baja hasta 90 grados en los codos.",
+  latB: "Botellas de 1 a 2 L en cada mano. Sube hasta la altura de los hombros."
+};
+const PROG_CASA = `<p class="note"><strong>Cómo subir la dificultad en casa:</strong> si terminas las series con más de 3 repeticiones de reserva, agrega libros a la mochila o usa botellas más llenas. Si ya no hay más peso, baja en 3 segundos, pausa 2 segundos abajo, o cambia a una sola pierna o un solo brazo.</p>`;
+
+/* ---------- Temporizador de descanso y peso de la mochila ---------- */
+let tI = null;
+function beep() {
+  try { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(); o.connect(a.destination); o.frequency.value = 880; o.start(); setTimeout(() => { o.stop(); a.close(); }, 400); } catch (e) {}
+  if (navigator.vibrate) navigator.vibrate(300);
+}
+document.querySelectorAll(".tm").forEach(b => b.onclick = () => {
+  clearInterval(tI); let s = +b.dataset.s;
+  const show = () => { $("tmv").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+  show();
+  tI = setInterval(() => { s--; show(); if (s <= 0) { clearInterval(tI); $("tmv").textContent = "¡Listo!"; beep(); } }, 1000);
+});
+$("kb").onclick = () => {
+  const a = +$("kcon").value, b = +$("ksin").value;
+  $("kout").innerHTML = a > b && b > 0 ? `<p>Tu mochila pesa aproximadamente <strong>${r(a - b, 1)} kg</strong>.</p>` : '<p class="low">Escribe tu peso con la mochila y sin ella. El primero debe ser mayor.</p>';
+};
