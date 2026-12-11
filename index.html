@@ -3,143 +3,116 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estrategias para la Gestión Integral de Residuos y el Cuidado Comunitario</title>
+<title>Planificador de nutrición y entrenamiento</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div id="prog" aria-hidden="true"></div>
-
-<header class="hero">
-  <p class="eyebrow">Gestión integral de residuos</p>
-  <h1>Estrategias para la Gestión Integral de Residuos y el Cuidado Comunitario</h1>
-  <div class="obj">
-    <h2>🎯 Objetivo</h2>
-    <p>Cuidar el medio ambiente reduciendo los residuos y teniendo mejores hábitos de consumo para promover el bienestar y desarrollo sostenible de nuestra comunidad.</p>
-  </div>
-  <a class="btn" href="#plastico">Empezar a aprender</a>
+<header>
+  <h1>Planificador de nutrición y entrenamiento</h1>
+  <p>Escribe tus datos y calcula tu gasto energético, tus macronutrientes y una rutina semanal con las variables que usan nutriólogos y entrenadores.</p>
+  <button type="button" id="tema" style="margin-top:14px">Cambiar tema claro/oscuro</button>
 </header>
 
-<nav aria-label="Secciones">
-  <a href="#plastico">1 Plástico</a><a href="#separar">2 Separar</a><a href="#local">3 Local</a><a href="#espacio">4 Espacio</a>
-  <a href="#responsable">5 Responsabilidad</a><a href="#juego">Juego</a><a href="#reto">Reto 7 días</a><a href="#multimedia">Multimedia</a>
-</nav>
-
 <main>
-<section class="rs rv" aria-label="Las 5R">
-  <h2>Las 5R: el camino de un buen consumidor</h2>
-  <div class="rgrid">
-    <div><b>🚫</b>Rechazar<span>Lo que no necesitas</span></div>
-    <div><b>📉</b>Reducir<span>Compra menos</span></div>
-    <div><b>🔁</b>Reutilizar<span>Dale más usos</span></div>
-    <div><b>♻️</b>Reciclar<span>Separa y entrega limpio</span></div>
-    <div><b>🌱</b>Compostar<span>Devuelve lo orgánico a la tierra</span></div>
+<form id="f">
+  <label>Sexo<select id="sexo"><option value="h">Hombre</option><option value="m">Mujer</option></select></label>
+  <label>Edad (años)<input id="edad" type="number" min="15" max="90" value="28" required></label>
+  <label>Peso (kg)<input id="peso" type="number" min="35" max="250" step="0.1" value="75" required></label>
+  <label>Estatura (cm)<input id="alt" type="number" min="130" max="230" value="172" required></label>
+  <label>% de grasa (opcional)<input id="grasa" type="number" min="4" max="60" step="0.1" placeholder="Si lo conoces"></label>
+  <label>Actividad física
+    <select id="af">
+      <option value="1.2">Sedentario (1.2)</option>
+      <option value="1.375">Ligera, 1-3 días (1.375)</option>
+      <option value="1.55" selected>Moderada, 3-5 días (1.55)</option>
+      <option value="1.725">Intensa, 6-7 días (1.725)</option>
+      <option value="2.0">Atleta, doble sesión (2.0)</option>
+    </select></label>
+  <label>Objetivo
+    <select id="obj">
+      <option value="perder">Perder grasa (déficit 20%)</option>
+      <option value="mantener">Mantener peso</option>
+      <option value="ganar">Ganar músculo (superávit 12%)</option>
+    </select></label>
+  <label>Nivel de entrenamiento
+    <select id="niv"><option value="0">Principiante (menos de 1 año)</option><option value="1" selected>Intermedio (1-3 años)</option><option value="2">Avanzado (más de 3 años)</option></select></label>
+  <label>Lugar de entrenamiento<select id="lugar"><option value="gym">Gimnasio</option><option value="casa">Casa (sin equipo)</option></select></label>
+  <label>Días de entreno por semana
+    <select id="dias"><option>3</option><option selected>4</option><option>5</option></select></label>
+  <label class="chk full"><input id="parq" type="checkbox"> Tengo una condición cardiaca, dolor en el pecho al hacer ejercicio, mareos o una lesión importante (filtro PAR-Q).</label>
+  <div class="full"><button type="submit">Calcular mi plan</button> <button type="button" id="imp">Imprimir o guardar PDF</button> <button type="button" id="dl">Descargar plan (archivo)</button><p id="pmsg" class="note" role="status" style="margin:8px 0 0"></p></div>
+</form>
+
+<div id="out"></div>
+
+<div class="card noprint">
+  <h2 style="margin-top:0">Calculadora de 1RM</h2>
+  <p class="note">Estima tu fuerza máxima con una serie submáxima, sin arriesgarte a levantar tu máximo real (fórmulas de Epley y Brzycki).</p>
+  <div class="tool">
+    <label>Peso levantado (kg)<input id="rw" type="number" min="1" value="80"></label>
+    <label>Repeticiones (1-10)<input id="rr" type="number" min="1" max="10" value="6"></label>
+    <div><button type="button" id="rb">Estimar 1RM</button></div>
   </div>
-</section>
-
-<article id="plastico" class="card split rv">
-  <figure><img src="reciclar plásticl.png" alt="Reciclar plástico"></figure>
-  <div>
-    <span class="num">1</span><h2>Reducción de Plástico</h2>
-    <p>La reducción en el consumo de plásticos representa el primer paso para frenar la saturación de los sistemas de recolección y la contaminación ambiental. El plástico de un solo uso, como bolsas, empaques, botellas y cubiertos desechables, tarda siglos en degradarse y se fragmenta en microplásticos que contaminan el suelo y el agua.</p>
-    <p>Para lograr una reducción efectiva, se deben adoptar hábitos de consumo consciente:</p>
-    <ul class="chips">
-      <li><b>Sustituir plásticos desechables por alternativas reusables:</b> bolsas de tela, termos y recipientes de vidrio o acero.</li>
-      <li><b>Elegir productos a granel</b> o con empaques biodegradables y de menor impacto.</li>
-      <li><b>Evitar artículos hiperempaquetados,</b> especialmente en las compras cotidianas.</li>
-    </ul>
-    <p>Al disminuir la demanda de plástico desde la fuente, se reduce drásticamente la cantidad de residuos que terminan en la vía pública, barrancas o rellenos sanitarios.</p>
-    <div class="dato"><b>Dato clave</b>Los microplásticos miden menos de 5 mm y ya se han encontrado en ríos, suelos y organismos vivos.</div>
-    <div class="tip"><b>Hoy puedes:</b> llevar tu bolsa de tela y tu termo en la mochila para no aceptar bolsas ni botellas desechables.</div>
+  <div id="rout" style="margin-top:12px"></div>
+</div>
+<div class="card noprint">
+  <h2 style="margin-top:0">Guía de equipo casero</h2>
+  <p class="note">Si no tienes pesas, estos objetos de casa sirven como sustituto. Revisa siempre que sean estables y que no se rompan con la carga.</p>
+  <div class="sc"><table class="ttab">
+    <thead><tr><th>Objeto</th><th>Sustituye a</th><th>Cómo usarlo</th></tr></thead>
+    <tbody>
+      <tr><td>🎒 Mochila con libros</td><td>Barra, mancuerna o chaleco</td><td>Llévala al pecho o a la espalda. Cada libro grande pesa cerca de 1 kg. Para saber el peso total, usa la calculadora de abajo.</td></tr>
+      <tr><td>💧 Botellas de 1, 2 o 5 litros con agua</td><td>Mancuernas</td><td>1 litro de agua pesa 1 kg. Úsalas en curl, elevaciones laterales y press. Un garrafón de 5 L equivale a una pesa de 5 kg.</td></tr>
+      <tr><td>🍚 Bolsas de arroz, frijol o azúcar</td><td>Pesas pequeñas</td><td>Cada bolsa de 1 kg pesa 1 kg. Mételas en una funda de almohada o en la mochila para subir la carga poco a poco.</td></tr>
+      <tr><td>🧺 Cubeta con arena o agua</td><td>Pesa rusa</td><td>Sujétala por el asa en peso muerto rumano o sentadilla. Llénala poco a poco y no la uses si el asa se ve débil.</td></tr>
+      <tr><td>🪑 Silla firme</td><td>Banco o paralelas</td><td>Fondos de tríceps con la silla contra la pared, sentadilla búlgara con el pie trasero encima y flexiones con los pies elevados.</td></tr>
+      <tr><td>🛏️ Mesa resistente</td><td>Barra de dominadas baja</td><td>Acuéstate debajo, agarra el borde y jala el pecho hacia arriba (remo invertido). Revisa que no se mueva y aguante tu peso.</td></tr>
+      <tr><td>🪜 Escalón o primer peldaño</td><td>Plataforma</td><td>Elevación de talones con la punta del pie en el borde, zancadas y subidas al escalón.</td></tr>
+      <tr><td>🧻 Toalla</td><td>Banda elástica o deslizadores</td><td>Amárrala a una puerta cerrada con seguro para jalar. Sobre un piso liso, deslízala bajo el pie para hacer curl femoral o zancadas.</td></tr>
+      <tr><td>🧹 Escoba o palo</td><td>Barra sin peso</td><td>Sirve para practicar la técnica de la sentadilla y para calentar los hombros.</td></tr>
+    </tbody></table></div>
+  <h3 style="margin:16px 0 4px">¿Cuánto pesa mi mochila?</h3>
+  <div class="tool">
+    <label>Mi peso con la mochila en brazos (kg)<input id="kcon" type="number" step="0.1" min="1"></label>
+    <label>Mi peso sin la mochila (kg)<input id="ksin" type="number" step="0.1" min="1"></label>
+    <div><button type="button" id="kb">Calcular</button></div>
   </div>
-</article>
+  <div id="kout" style="margin-top:10px"></div>
+</div>
 
-<article id="separar" class="card split rev rv">
-  <figure><img src="residuos.png" alt="Separación de residuos"></figure>
-  <div>
-    <span class="num">2</span><h2>Separar la Basura</h2>
-    <p>La separación en la fuente es la clasificación de los desechos en el lugar donde se generan (hogar, escuela o trabajo). Este proceso es fundamental para evitar que los materiales reciclables se contaminen al mezclarse con desperdicios orgánicos o sustancias tóxicas.</p>
-    <p>La clasificación básica se divide en:</p>
-    <div class="bins">
-      <div class="bin g"><h3>🍃 Orgánicos</h3><p>Restos de comida, cascarones, jardinería y hojarasca. Pueden transformarse en composta para nutrir suelos y plantas.</p></div>
-      <div class="bin b"><h3>♻️ Inorgánicos reciclables</h3><p>PET, cartón, papel, vidrio, aluminio y latas. Entrégalos limpios y secos para que se reintegren a la cadena productiva.</p></div>
-      <div class="bin k"><h3>🚯 Inorgánicos no reciclables</h3><p>Sanitarios, colillas, chicles o empaques metalizados. Deben ir a disposición final controlada.</p></div>
-    </div>
-    <p>Separar los residuos dignifica el trabajo de los recolectores, aumenta las tasas de reciclaje y disminuye los volúmenes de basura enviados a los vertederos.</p>
-    <div class="dato"><b>Dato clave</b>Los residuos orgánicos son aproximadamente la mitad de la basura de una casa. Compostarlos reduce mucho el volumen que se manda al relleno.</div>
-    <div class="tip"><b>Hoy puedes:</b> poner tres botes o bolsas rotuladas y enjuagar los envases antes de guardarlos.</div>
+<div class="card noprint">
+  <h2 style="margin-top:0">Temporizador de descanso</h2>
+  <p class="note">Usa 2 a 3 minutos en ejercicios pesados y 60 a 90 segundos en los de aislamiento. Suena y vibra al terminar.</p>
+  <button type="button" class="tm" data-s="60">1:00</button> <button type="button" class="tm" data-s="90">1:30</button> <button type="button" class="tm" data-s="120">2:00</button> <button type="button" class="tm" data-s="180">3:00</button>
+  <div id="tmv" class="tmv" aria-live="polite">0:00</div>
+</div>
+
+<div class="card noprint">
+  <h2 style="margin-top:0">Composición corporal y riesgo</h2>
+  <p class="note">Método de la Marina de EE. UU.: estima tu % de grasa con una cinta métrica. Usa tu sexo, peso y estatura del formulario de arriba. Mide en centímetros.</p>
+  <div class="tool">
+    <label>Cuello<input id="cuello" type="number" step="0.1" min="20" max="70"></label>
+    <label>Cintura (a la altura del ombligo)<input id="cintura" type="number" step="0.1" min="40" max="200"></label>
+    <label>Cadera (solo mujeres)<input id="cadera" type="number" step="0.1" min="50" max="200"></label>
+    <div><button type="button" id="cb">Calcular</button></div>
   </div>
-</article>
+  <div id="cout" style="margin-top:12px"></div>
+</div>
 
-<article id="local" class="card split rv">
-  <figure><img src="cosumo local.jpg" alt="Consumo local"></figure>
-  <div>
-    <span class="num">3</span><h2>Consumo Local</h2>
-    <p>El consumo local promueve la adquisición de bienes y alimentos producidos dentro de la misma comunidad o región. Esta práctica influye directamente en la disminución de desperdicios y en la huella ecológica de los productos.</p>
-    <p>Entre sus principales beneficios ambientales destacan:</p>
-    <ul class="chips">
-      <li><b>Menor embalaje:</b> los productos locales no requieren empaques plásticos de alta protección ni embalajes pesados para largos trayectos.</li>
-      <li><b>Reducción de huella de carbono:</b> al acortar la distancia entre productor y consumidor, se usan menos combustibles fósiles.</li>
-      <li><b>Productos frescos y de temporada:</b> incentiva comprar en mercados y tianguis, donde es más fácil usar recipientes propios y evitar envoltorios.</li>
-    </ul>
-    <div class="tip"><b>Hoy puedes:</b> comprar frutas y verduras de temporada en el mercado de tu colonia y llevar tus propias bolsas.</div>
+<div class="card noprint">
+  <h2 style="margin-top:0">Registro de peso</h2>
+  <p class="note">Anota tu peso cada semana. Se guarda en este navegador.</p>
+  <div class="tool">
+    <label>Peso de hoy (kg)<input id="wpeso" type="number" step="0.1" min="30" max="300"></label>
+    <div><button type="button" id="wbtn">Registrar</button></div>
+    <div><button type="button" id="wclr">Borrar registros</button></div>
   </div>
-</article>
-
-<article id="espacio" class="card split rev rv">
-  <figure><img src="espacio.jpg" alt="Adoptar un espacio"></figure>
-  <div>
-    <span class="num">4</span><h2>Adoptar Espacio</h2>
-    <p>Adoptar un espacio consiste en que un grupo de vecinos, estudiantes o colectivos asuma voluntariamente el cuidado, mantenimiento y limpieza de un sitio público específico (un parque, un camellón, una esquina o un terreno abandonado).</p>
-    <p>Esta práctica genera transformaciones comunitarias profundas:</p>
-    <ul class="chips">
-      <li><b>Erradicación de tiraderos clandestinos:</b> la presencia y el cuidado constante desincentivan que personas ajenas tiren basura o escombro.</li>
-      <li><b>Recuperación del tejido social:</b> convertir un punto de acumulación de desechos en un área limpia o verde fomenta la convivencia, el deporte y la seguridad del barrio.</li>
-      <li><b>Sentido de pertenencia:</b> cuidar la colonia fortalece la corresponsabilidad y el orgullo comunitario.</li>
-    </ul>
-    <div class="steps"><b>Cómo empezar</b>
-      <ol><li>Elige un espacio y reúne a 5 o más vecinos.</li><li>Avisa a la autoridad local o al comité vecinal.</li><li>Haz una primera jornada de limpieza con guantes y bolsas.</li><li>Fija un día fijo al mes para mantenerlo.</li></ol>
-    </div>
-  </div>
-</article>
-
-<article id="responsable" class="card split rv">
-  <figure><img src="consumo responsable.png" alt="Consumo responsable"></figure>
-  <div>
-    <span class="num">5</span><h2>Responsabilidad sobre tu Basura</h2>
-    <p>La responsabilidad individual y comunitaria sobre los propios residuos implica reconocer que la generación de basura finaliza únicamente cuando se asegura su correcta disposición, no cuando se desecha o se saca de la vista personal.</p>
-    <p>Asumir esta responsabilidad conlleva:</p>
-    <ul class="chips">
-      <li><b>Disposición adecuada:</b> retener los envoltorios o desechos propios hasta encontrar un contenedor o entregarlos al camión recolector en los horarios establecidos.</li>
-      <li><b>Evitar el tiro en la vía pública:</b> no abandonar bolsas en banquetas, esquinas, coladeras o cauces de agua, para prevenir taponamientos e inundaciones en temporada de lluvias.</li>
-      <li><b>Conciencia del impacto posconsumo:</b> las decisiones de compra individuales tienen un efecto directo en la salud pública y en el bienestar de toda la comunidad.</li>
-    </ul>
-    <div class="tip"><b>Hoy puedes:</b> conocer el horario del camión recolector de tu calle y sacar la basura solo a esa hora.</div>
-  </div>
-</article>
-
-<section id="juego" class="card rv">
-  <h2>🎮 Juego: ¿en qué bote va?</h2>
-  <p class="c">Clasifica cada residuo. ¿Cuántos aciertas?</p>
-  <div id="q"></div>
-</section>
-
-<section id="reto" class="card rv">
-  <h2>✅ Reto de 7 días</h2>
-  <p class="c">Marca cada hábito que cumplas. Tu avance se guarda en este navegador.</p>
-  <ul id="rl" class="chk"></ul>
-  <div class="meter"><i id="rb"></i></div><p id="rt" class="c"></p>
-</section>
-
-<section id="multimedia" class="card rv">
-  <h2>🎬 Video informativo sobre la basura</h2>
-  <video src="screen-20261008-101545~3.mp4" controls poster="vide.png" preload="metadata">Tu navegador no soporta video.</video>
-  <h2>🎧 Audio explicativo</h2>
-  <audio src="audiobasu.mp3" controls preload="metadata">Tu navegador no soporta el elemento de audio.</audio>
-</section>
+  <div id="wout" style="margin-top:12px"></div>
+</div>
 </main>
 
-<footer><p>Cuidar la comunidad empieza con una decisión pequeña cada día. 🌎</p></footer>
-<button id="up" aria-label="Volver arriba" hidden>↑</button>
+<footer>Herramienta informativa con estimaciones. No sustituye la valoración de un nutriólogo o entrenador certificado.</footer>
+
 <script src="app.js"></script>
 </body>
 </html>
